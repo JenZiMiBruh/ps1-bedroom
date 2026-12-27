@@ -25,6 +25,17 @@
 
 <br>
 
+> [!TIP]
+> ## 🚧 Big update coming soon
+> **New features and model improvements are on the way:**
+> - 🌆 **Redesigned outdoor scenes**: all 15 places outside the window rebuilt with much better models
+> - ☁️ **New sky**: a better skybox and moving clouds that follow your real weather and time of day
+> - 🛋️ **Better room models**: sharper furniture and props that keep the PS1 look
+> - 🎚️ **Our own sound engine**: hand-designed sounds so the room sounds recorded, not generated
+> - 📢 **Fake brands and ads**: parody companies everywhere, with GTA-style ads on the billboards
+> - ⬆️ **In-app updates**: get notified about new versions and update with one tap
+> - ⚡ **Performance**: smoother frames and less battery use
+
 > [!NOTE]
 > This is the **`native` branch**: the work-in-progress native Android app. Looking for the app you can play today?
 > It's on [**`main`**](../../tree/main): play it in your browser or grab the current Android APK from [Releases](../../releases/latest).
@@ -37,7 +48,7 @@
 | | |
 |---|---|
 | 🎃 **Native Android release** | **Shipped Halloween — October 31, 2026** · latest build **v0.60.2** |
-| ▶️ **Google Play** | **Before the end of 2026** |
+| ▶️ **Google Play** | **Delayed**: no new date yet. GitHub Releases is the place to get it for now |
 
 When the native app ships, it takes over from the current web-based Android app as **PS1 Bedroom** on your phone. Your room is still your room.
 
@@ -142,7 +153,6 @@ The port follows the web version section by section and is checked against it as
 - 📷 **Disposable Camera Album**: Snap 24 retro grainy disposable camera photos and get them "developed" on the desk
 - 🍕 **Doorbell Deliveries**: order a pizza on the PC's dial-up and hear the doorbell 30 minutes later; Jasper barks at the door
 - 🌠 **Real Sky Events**: real meteor showers, eclipses and full-moon names on the calendar, visible out the window on the night
-- 💾 **Memory Card Room Codes**: save your room's layout and settings as a short code to share or restore
 
 </td>
 </tr>

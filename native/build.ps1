@@ -38,8 +38,13 @@ Run "$bt\aapt2.exe" $link
 
 Write-Host '2/6 kotlin'
 $srcs = @(Get-ChildItem -Recurse "$app\src" -Include *.kt, *.java | ForEach-Object FullName) + @(Get-ChildItem -Recurse "$out\gen" -Filter *.java | ForEach-Object FullName)
-& $kotlinc @('-jvm-target', '1.8', '-language-version', '1.9', '-api-version', '1.9', '-no-reflect', '-nowarn', '-Xno-param-assertions', '-Xno-call-assertions', '-Xno-receiver-assertions', '-cp', $aj, '-d', "$out\classes") @srcs 2>&1 | ForEach-Object { "$_" } | Where-Object { $_ -notmatch '^warning:' }
+# Sources go in an argument file: kotlinc is a .bat, and cmd.exe silently drops command lines over 8191 characters
+$argfile = "$out\sources.txt"
+[IO.File]::WriteAllLines($argfile, [string[]]($srcs | ForEach-Object { '"' + ($_ -replace '\\', '/') + '"' }))
+& $kotlinc @('-jvm-target', '1.8', '-language-version', '1.9', '-api-version', '1.9', '-no-reflect', '-nowarn', '-Xno-param-assertions', '-Xno-call-assertions', '-Xno-receiver-assertions', '-cp', $aj, '-d', "$out\classes") "@$argfile" 2>&1 | ForEach-Object { "$_" } | Where-Object { $_ -notmatch '^warning:' }
 if ($LASTEXITCODE -ne 0) { throw "kotlinc failed with exit code $LASTEXITCODE" }
+# kotlinc can fail without a usable exit code: make sure the app's own classes actually came out
+if (-not (Test-Path "$out\classes\com\ps1bedroom\room\MainActivity.class")) { throw "kotlinc produced no app classes (see errors above)" }
 # R.java comes out of aapt2 as Java: compile it too (kotlinc only reads it)
 $gen = @(Get-ChildItem -Recurse "$out\gen" -Filter *.java | ForEach-Object FullName)
 if ($gen.Count) { Run "$java\javac.exe" (@('-source', '8', '-target', '8', '-Xlint:-options', '-nowarn', '-encoding', 'UTF-8', '-bootclasspath', $aj, '-cp', "$out\classes", '-d', "$out\classes") + $gen) }
@@ -52,7 +57,10 @@ Run "$java\java.exe" @('-cp', "$bt\lib\d8.jar", 'com.android.tools.r8.D8', '--re
 
 Write-Host '4/6 package'
 Push-Location "$out\dex"
-Run "$bt\aapt.exe" @('add', "$out\base.apk", 'classes.dex') | Out-Null
+# Past 64K methods d8 writes classes2.dex, classes3.dex…: every one must go in, or the app can't find its classes
+$dexes = @(Get-ChildItem -Filter 'classes*.dex' | Sort-Object Name | ForEach-Object Name)
+Write-Host "   $($dexes -join ', ')"
+Run "$bt\aapt.exe" (@('add', "$out\base.apk") + $dexes) | Out-Null
 Pop-Location
 
 Write-Host '5/6 align'

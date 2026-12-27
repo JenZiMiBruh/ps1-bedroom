@@ -3,11 +3,12 @@
      current app; it takes over com.ps1bedroom.ambience once it matches 1-to-1. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.ps1bedroom.room"
-    android:versionCode="77"
-    android:versionName="0.60.2">
+    android:versionCode="78"
+    android:versionName="0.61">
 
     <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />

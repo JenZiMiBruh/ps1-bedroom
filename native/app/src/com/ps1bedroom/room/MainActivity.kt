@@ -94,6 +94,7 @@ class MainActivity : Activity() {
         handleShare(intent)
         handleShortcut(intent)
         CrashLog.showIfAny(this)
+        if (intent?.getBooleanExtra(Updater.EXTRA_SHOW, false) == true) Updater.showIfFound(this) else Updater.check(this)
     }
     private fun handleWidgetCommand(cmd: String): Boolean {
         if (!app.isBuilt) return false
@@ -171,7 +172,7 @@ class MainActivity : Activity() {
         val text = i.getStringExtra(android.content.Intent.EXTRA_TEXT) ?: return
         view.postDelayed({ app.hud?.yt?.playLink(text) }, if (app.isBuilt) 0L else 2500L)
     }
-    override fun onNewIntent(intent: android.content.Intent?) { super.onNewIntent(intent); setIntent(intent); handleShare(intent); handleShortcut(intent) }
+    override fun onNewIntent(intent: android.content.Intent?) { super.onNewIntent(intent); setIntent(intent); handleShare(intent); handleShortcut(intent); if (intent?.getBooleanExtra(Updater.EXTRA_SHOW, false) == true) Updater.showIfFound(this) }
 
     // ---- My Music: the system file picker (songs, or a whole album folder) ----
     @Suppress("DEPRECATION")
@@ -230,7 +231,7 @@ class MainActivity : Activity() {
     }
 
     override fun onResume() {
-        super.onResume(); app.glActive = true; view.onResume(); pacer.interacted(); pacer.start(); hideSystemBars()
+        super.onResume(); app.glActive = true; view.onResume(); pacer.interacted(); pacer.start(); hideSystemBars(); Updater.resumePending(this)
         try {
             val lp = window.attributes
             if (lp.screenBrightness == 0.0f) {

@@ -24,6 +24,11 @@ object Changelog {
     class Entry(val version: String, val title: String, val notes: List<String>)
 
     val entries = listOf(
+        Entry("0.61", "Updates inside the app", listOf(
+            "When a new version is out on GitHub you get a notification and a pop-up with what's new: tap Update now and it downloads and opens the installer. Your room and settings stay",
+            "Check any time in Menu → About → Check for updates, or skip a version you don't want",
+            "Android asks once to allow installs from PS1 Bedroom; after that, updates go straight to the installer"
+        )),
         Entry("0.60.2", "Smoother frames, tidier menus", listOf(
             "Fixed: the 3D room could freeze for a fraction of a second while the sound engine was busy. The sound and the picture now take fair turns",
             "Fixed: the app no longer restarts the whole room when you change font size, colour mode or language, and no longer leaks memory when Android recreates it",

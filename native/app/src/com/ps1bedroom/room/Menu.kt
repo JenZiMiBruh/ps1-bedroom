@@ -1010,6 +1010,7 @@ class Menu(private val act: Activity, private val root: FrameLayout, private val
         note("A little late-night room to keep you company. Real time, real sky, real weather, a PlayStation full of games, and a soundscape for every corner of the room.")
         note("Made by Daymion Gallo, aka Galloade, aka JenZiMiBruh.")
         tiles(listOf(Triple("📜 CHANGELOG", false, { Changelog.show(act) }), Triple("❓ HOW TO", false, { close(); app.hud?.overlays?.startTutorial() })))
+        tiles(listOf(Triple("⬆ CHECK FOR UPDATES", false, { Updater.check(act, manual = true) })))
     }
     private fun buildAchievements() {
         val ach = app.achievements

@@ -13,7 +13,7 @@
 ![Release](https://img.shields.io/badge/🎃%20RELEASE-Halloween%20(Oct%2031%2C%202026)-ff3ea5?style=for-the-badge&labelColor=1a1033)
 ![Google Play](https://img.shields.io/badge/GOOGLE%20PLAY-before%20the%20end%20of%202026-22c55e?style=for-the-badge&logo=googleplay&logoColor=white&labelColor=1a1033)
 
-![Native build](https://img.shields.io/badge/native%20build-v0.60.2-a78bfa?style=flat-square&labelColor=1a1033)
+![Native build](https://img.shields.io/badge/native%20build-v0.61-a78bfa?style=flat-square&labelColor=1a1033)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.0-7f52ff?style=flat-square&logo=kotlin&logoColor=white&labelColor=1a1033)
 ![OpenGL ES](https://img.shields.io/badge/OpenGL%20ES-3.0-5586a4?style=flat-square&logo=opengl&logoColor=white&labelColor=1a1033)
 ![APK](https://img.shields.io/badge/APK-~1.2%20MB-ef4444?style=flat-square&labelColor=1a1033)
@@ -47,7 +47,7 @@
 
 | | |
 |---|---|
-| 🎃 **Native Android release** | **Shipped Halloween — October 31, 2026** · latest build **v0.60.2** |
+| 🎃 **Native Android release** | **Shipped Halloween — October 31, 2026** · latest build **v0.61** |
 | ▶️ **Google Play** | **Delayed**: no new date yet. GitHub Releases is the place to get it for now |
 
 When the native app ships, it takes over from the current web-based Android app as **PS1 Bedroom** on your phone. Your room is still your room.
@@ -164,6 +164,7 @@ Newest first. The same list is in the app (tap the version tag in the bottom-lef
 
 | Build | What changed |
 |---|---|
+| **0.61** | In-app updates: notification + pop-up when a new version is on GitHub, one-tap download and install, skip a version, manual check in Menu → About. Build script fixes: no more silently broken builds |
 | **0.60.2** | Smoother frames (the 3D room no longer stalls waiting on the sound engine), no full room rebuild on font / colour / language changes, memory leak fix, missing-symbol boxes fixed, DEV button hidden behind a setting |
 | **0.60.1** | Jasper TV navigation & stuck recovery fix: obstacle clearance padding, goal clamping, sunbeam rejection over furniture, TV watch orientation, multi-retry safe step-back |
 | **0.60** | Vibrato ring-buffer overrun crash fix; audio thread resilience ensures sound engine survives and logs render errors |

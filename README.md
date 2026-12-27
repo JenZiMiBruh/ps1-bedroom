@@ -13,7 +13,7 @@
 ![Release](https://img.shields.io/badge/🎃%20RELEASE-Halloween%20(Oct%2031%2C%202026)-ff3ea5?style=for-the-badge&labelColor=1a1033)
 ![Google Play](https://img.shields.io/badge/GOOGLE%20PLAY-before%20the%20end%20of%202026-22c55e?style=for-the-badge&logo=googleplay&logoColor=white&labelColor=1a1033)
 
-![Native build](https://img.shields.io/badge/native%20build-v0.60.1-a78bfa?style=flat-square&labelColor=1a1033)
+![Native build](https://img.shields.io/badge/native%20build-v0.60.2-a78bfa?style=flat-square&labelColor=1a1033)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.0-7f52ff?style=flat-square&logo=kotlin&logoColor=white&labelColor=1a1033)
 ![OpenGL ES](https://img.shields.io/badge/OpenGL%20ES-3.0-5586a4?style=flat-square&logo=opengl&logoColor=white&labelColor=1a1033)
 ![APK](https://img.shields.io/badge/APK-~1.2%20MB-ef4444?style=flat-square&labelColor=1a1033)
@@ -32,12 +32,11 @@
 ## 📅 Release dates
 
 > [!IMPORTANT]
-> **🎃 Update — Sorry for the short delay!**
-> We're really sorry for missing our original October 21 target. We wanted to take a few extra days to make sure full controller support, big-screen / thumb-friendly UI, richer seasonal & weather reactions, and final polish feel just right on every device. The native Android version will now officially release on **Halloween (October 31, 2026)**! Thank you so much for your patience.
+> **🎃 Out now!** The native Android app shipped on Halloween and is on [GitHub Releases](../../releases/latest). Thank you to everyone who downloaded it!
 
 | | |
 |---|---|
-| 🎃 **Native Android release** | **Halloween — October 31, 2026**, here on GitHub Releases |
+| 🎃 **Native Android release** | **Shipped Halloween — October 31, 2026** · latest build **v0.60.2** |
 | ▶️ **Google Play** | **Before the end of 2026** |
 
 When the native app ships, it takes over from the current web-based Android app as **PS1 Bedroom** on your phone. Your room is still your room.
@@ -96,6 +95,11 @@ The port follows the web version section by section and is checked against it as
 
 ### 🔨 In progress / up next
 
+- 🏷️ **All-fictional brands**: every real brand in the room swapped for a parody name (the GTA games keep their real titles)
+- 📢 **GTA-style billboards**: funny fake ads on the tri-vision billboards and LED ticker
+- 🌆 **Outdoor scenes overhaul**: richer detail across all 15 places outside the window
+- 🎚️ **Our own sound engine**: hand-designed sounds and a rebuilt sound system so the room sounds recorded, not generated
+- 📱 **Landscape polish**: menus and HUD laid out for sideways play, not just portrait
 - ⚡ **CPU / GPU optimization pass** across the whole app
 - ✔️ **Parity pass**: side-by-side checks against the web version from the same camera spots
 
@@ -124,6 +128,9 @@ The port follows the web version section by section and is checked against it as
 - 🐱 **A Stray Cat on the Fire Escape**: An inquisitive neighborhood cat that visits the windowsill or fire escape during quiet nights
 - 🐟 **Virtual Aquarium / Fish Bowl**: Low-poly neon tetras swimming on the desk shelf with gentle bubbling aerator sound
 - 🔦 **Nighttime Flashlight & Laser Pointer**: Interactive flashlight beam to explore dark room corners and play with Jasper
+- 🖼️ **Live Wallpaper**: the room as your home screen, low-fps and battery-light, following your real clock and weather
+- 🛏️ **Nightstand Mode**: plug in at night and the phone becomes the dim clock radio, with the sunrise alarm
+- ✍️ **Draw on the Foggy Window**: finger-doodle on fogged or frosted glass; it slowly fades as the glass clears
 
 </td>
 <td width="50%" valign="top">
@@ -133,6 +140,9 @@ The port follows the web version section by section and is checked against it as
 - 🛸 **Late-Night Paranoias & Mysteries**: Rare eerie phenomena (subtle UFO lights over distant mountains, mysterious numbers station on the radio)
 - 🖨️ **Dot-Matrix / BubbleJet Desk Printer**: Print out ASCII art banners, achievement certificates, or cheat codes from the PC
 - 📷 **Disposable Camera Album**: Snap 24 retro grainy disposable camera photos and get them "developed" on the desk
+- 🍕 **Doorbell Deliveries**: order a pizza on the PC's dial-up and hear the doorbell 30 minutes later; Jasper barks at the door
+- 🌠 **Real Sky Events**: real meteor showers, eclipses and full-moon names on the calendar, visible out the window on the night
+- 💾 **Memory Card Room Codes**: save your room's layout and settings as a short code to share or restore
 
 </td>
 </tr>
@@ -144,6 +154,7 @@ Newest first. The same list is in the app (tap the version tag in the bottom-lef
 
 | Build | What changed |
 |---|---|
+| **0.60.2** | Smoother frames (the 3D room no longer stalls waiting on the sound engine), no full room rebuild on font / colour / language changes, memory leak fix, missing-symbol boxes fixed, DEV button hidden behind a setting |
 | **0.60.1** | Jasper TV navigation & stuck recovery fix: obstacle clearance padding, goal clamping, sunbeam rejection over furniture, TV watch orientation, multi-retry safe step-back |
 | **0.60** | Vibrato ring-buffer overrun crash fix; audio thread resilience ensures sound engine survives and logs render errors |
 | **0.59** | Crash reporter with copyable launch diagnostics; memory leak fixes (WindowWidget snapshots, GTA GPU textures); real-world layout GTA maps (islands, bridges, districts, water boundaries); living Tamagotchu virtual pet on dresser with full lifecycle, health, feeding and mini-game |

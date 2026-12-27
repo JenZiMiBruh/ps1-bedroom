@@ -24,6 +24,12 @@ object Changelog {
     class Entry(val version: String, val title: String, val notes: List<String>)
 
     val entries = listOf(
+        Entry("0.60.2", "Smoother frames, tidier menus", listOf(
+            "Fixed: the 3D room could freeze for a fraction of a second while the sound engine was busy. The sound and the picture now take fair turns",
+            "Fixed: the app no longer restarts the whole room when you change font size, colour mode or language, and no longer leaks memory when Android recreates it",
+            "Fixed: blank boxes on the Timers tile, sleep buttons and the PC's Start button (symbols some phones can't draw)",
+            "The ⚡ DEV debug button is now hidden. Turn it on in Menu → Settings → More → Debug"
+        )),
         Entry("0.60.1", "Jasper navigation fix around the TV", listOf(
             "Fixed: Jasper no longer gets stuck walking into the TV cart forever. Sunbeam points and spot destinations near obstacles are clamped safely away from collision bounds, the TV watching spot has generous clearance and faces the TV, and Jasper now detects repeated obstruction and safely steps back and recovers"
         )),

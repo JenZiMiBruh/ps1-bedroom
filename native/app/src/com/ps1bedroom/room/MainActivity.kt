@@ -251,7 +251,7 @@ class MainActivity : Activity() {
         }
     }
     private fun askNotifications() { if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 7) }
-    override fun onDestroy() { RoomWidgetReceiver.onCommand = null; MediaService.onControl = null; MediaService.onSeek = null; MediaService.stop(this); NowPlayingWidget.update(this, null); app.sound.shutdown(); super.onDestroy() }
+    override fun onDestroy() { RoomWidgetReceiver.onCommand = null; MediaService.onControl = null; MediaService.onSeek = null; MediaService.stop(this); NowPlayingWidget.update(this, null); app.sound.shutdown(); if (::pacer.isInitialized) pacer.release(); super.onDestroy() }
     @Deprecated("Activity back handling")
     override fun onBackPressed() { if (app.hud?.back() != true) @Suppress("DEPRECATION") super.onBackPressed() }
     override fun onPause() {

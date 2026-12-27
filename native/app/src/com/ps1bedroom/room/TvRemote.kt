@@ -121,7 +121,7 @@ class TvRemote(
 
         // 2. Power & Mute Row
         val rowPower = LinearLayout(act).apply { orientation = LinearLayout.HORIZONTAL }
-        val pwrBtn = remoteBtn("⏻ PWR", bgCol = "#7f1d1d", textCol = "#fecaca", borderCol = "#ef4444") {
+        val pwrBtn = remoteBtn("◉ PWR", bgCol = "#7f1d1d", textCol = "#fecaca", borderCol = "#ef4444") {
             app.post { app.tvPower() }
         }
         val muteBtn = remoteBtn("🔇 MUTE", bgCol = "#312e81", textCol = "#e0e7ff", borderCol = "#6366f1") {

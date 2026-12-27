@@ -75,7 +75,7 @@ class Menu(private val act: Activity, private val root: FrameLayout, private val
     private val sbViews = LinkedHashMap<String, TextView>()
     private val sbSeps = ArrayList<TextView>()
     private val postureView = text("FREE CAM", MUTED, 11f)
-    private val timerChip = pill("⏾ --:--", GOLD).apply { visibility = View.GONE }
+    private val timerChip = pill("☾ --:--", GOLD).apply { visibility = View.GONE }
     private val focusChip = pill("--:--", T.good).apply { visibility = View.GONE }
 
     // ================= Sheet =================
@@ -101,7 +101,7 @@ class Menu(private val act: Activity, private val root: FrameLayout, private val
         "sound" to Page("🔊", "Sound", listOf("main" to "Audio", "music" to "My Music", "mixer" to "Mixer")),
         "room" to Page("🛋", "Room", listOf("lights" to "Lights", "things" to "Appliances", "walls" to "Walls & posters", "console" to "PlayStation", "jasper" to "Jasper", "decor" to "Holidays")),
         "look" to Page("🎨", "Look", listOf("style" to "Style", "ps1" to "PS1 effects")),
-        "timer" to Page("⏾", "Timers", listOf("sleep" to "Sleep", "focus" to "Focus", "alarm" to "Alarm")),
+        "timer" to Page("☾", "Timers", listOf("sleep" to "Sleep", "focus" to "Focus", "alarm" to "Alarm")),
         "settings" to Page("⚙", "Settings", listOf("theme" to "Theme", "perf" to "Performance", "screen" to "Screen", "more" to "More")),
         "about" to Page("ℹ", "About", listOf("about" to "About", "ach" to "Achievements"))
     )
@@ -498,9 +498,9 @@ class Menu(private val act: Activity, private val root: FrameLayout, private val
                 Triple("▶ CHANGE YOUTUBE VIDEO", false, { close(); app.hud?.yt?.openDialog() })
             ))
         }
-        tiles(listOf(
+        tiles(listOfNotNull(
             Triple("📺 TV REMOTE", false, { close(); app.hud?.openTvRemote() }),
-            Triple("⚡ DEV DEBUG TOOL", false, { close(); app.hud?.openDebugTool() })
+            if (s.devTools) Triple("⚡ DEV DEBUG TOOL", false, { close(); app.hud?.openDebugTool() }) else null
         ))
         val cols = if (sheetW / act.resources.displayMetrics.density >= 520f) 3 else 2
         var row: LinearLayout? = null
@@ -786,7 +786,7 @@ class Menu(private val act: Activity, private val root: FrameLayout, private val
         appItems += Triple("🖥 USE THE PC", false, { close(); post { app.openPc() } })
         appItems += Triple("📺 TV REMOTE", false, { close(); app.hud?.openTvRemote() })
         appItems += Triple("TV WEATHER: ${s.weatherChannelView.uppercase()}", s.weatherChannelView == "simple", { post { app.toggleWeatherView() } })
-        appItems += Triple("⚡ DEV DEBUG TOOL", false, { close(); app.hud?.openDebugTool() })
+        if (s.devTools) appItems += Triple("⚡ DEV DEBUG TOOL", false, { close(); app.hud?.openDebugTool() })
         tiles(appItems)
         h4("Tidy up")
         tiles(listOf(
@@ -1001,6 +1001,7 @@ class Menu(private val act: Activity, private val root: FrameLayout, private val
         tiles(listOf(Triple("❓ HOW TO", false, { close(); app.hud?.overlays?.startTutorial() }), Triple("📜 CHANGELOG", false, { Changelog.show(act) })))
         h4("Debug")
         check("The free camera can leave the room", s.debugFreeCam) { c -> post { s.debugFreeCam = c } }
+        check("Show the ⚡ DEV debug button", s.devTools) { c -> post { s.devTools = c; s.changed(); app.hud?.refreshDevPill() } }
     }
 
     // ---- About ----

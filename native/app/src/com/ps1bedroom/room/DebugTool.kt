@@ -428,7 +428,7 @@ class DebugTool(
     private fun renderTvTab() {
         contentContainer.addView(sectionTitle("TV POWER & VIEW MODES"))
         val tvActionRow = LinearLayout(act).apply { orientation = LinearLayout.HORIZONTAL }
-        tvActionRow.addView(btn("⏻ TV POWER", bgCol = "#7f1d1d", textCol = "#fecaca", borderCol = "#ef4444") {
+        tvActionRow.addView(btn("◉ TV POWER", bgCol = "#7f1d1d", textCol = "#fecaca", borderCol = "#ef4444") {
             app.post { app.tvPower() }
         })
         tvActionRow.addView(btn("📺 OPEN REMOTE", bgCol = "#1e293b", textCol = "#38bdf8", borderCol = "#0284c7") {

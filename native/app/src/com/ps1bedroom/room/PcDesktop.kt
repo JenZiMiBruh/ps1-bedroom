@@ -339,7 +339,7 @@ class PcDesktop(private val act: Activity, private val root: FrameLayout, privat
             orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
             background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0xff3a7bf5.toInt(), 0xff2457d6.toInt(), 0xff1d47b8.toInt()))
         }
-        val start = text("⏻ start", Color.WHITE, 15f, true).apply {
+        val start = text("❖ start", Color.WHITE, 15f, true).apply {
             setTypeface(TAHOMA_B, Typeface.BOLD_ITALIC); gravity = Gravity.CENTER_VERTICAL; setPadding(dpi(10f), 0, dpi(16f), 0)
             background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0xff4fb84a.toInt(), 0xff2f8f2a.toInt())).apply { cornerRadii = floatArrayOf(0f, 0f, dp(12f), dp(12f), dp(12f), dp(12f), 0f, 0f) }
             setOnClickListener { close() }

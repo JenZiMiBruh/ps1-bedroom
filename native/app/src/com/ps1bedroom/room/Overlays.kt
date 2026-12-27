@@ -160,7 +160,7 @@ class Overlays(private val act: Activity, private val root: FrameLayout, private
         Triple("👆", "LOOK AROUND", "Drag to look around and pinch to zoom. Tap WALK to get a joystick, or SIT and BED to get comfy."),
         Triple("🎮", "TOUCH EVERYTHING", "Tap the TV, the PlayStation and its buttons, the lamp, the blinds, the door, the boombox and the light switch. Grab any game off the shelves and put it in the PS1."),
         Triple("🌦", "MAKE IT YOURS", "Open MENU to pick the time, the season, 15 kinds of weather (or your city's live weather), different skies and looks."),
-        Triple("⏾", "DRIFT OFF", "Set a sleep timer and let the room play in the background. Everything fades out gently when it ends.")
+        Triple("☾", "DRIFT OFF", "Set a sleep timer and let the room play in the background. Everything fades out gently when it ends.")
     )
     private var tutStep = 0
     private val tutOverlay = FrameLayout(act).apply { setBackgroundColor(Color.argb(184, 2, 3, 10)); visibility = View.GONE; isClickable = true }

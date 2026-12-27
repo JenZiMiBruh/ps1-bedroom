@@ -28,6 +28,7 @@ class Settings(private val app: App, private val ctx: Context) {
     var sleepDim = true
     var masterVolume = 0.85f
     var debugFreeCam = false
+    var devTools = false
     // Falling leaves & outdoor debris controls (mode: "weather" | "always" | "off", multipliers: 0f..2.5f)
     @JvmField var debrisMode = "weather"
     @JvmField var debrisAmount = 1.0f
@@ -349,7 +350,7 @@ class Settings(private val app: App, private val ctx: Context) {
     fun setSleepTimer(min: Int, quiet: Boolean = false) {
         sleepFadingDone = false
         sleepEnd = if (min > 0) System.currentTimeMillis() + min * 60000L else 0L
-        if (!quiet) app.toast(if (min > 0) "⏾ SLEEP TIMER: $min minutes. Everything fades out when it ends." else "⏾ SLEEP TIMER: Off")
+        if (!quiet) app.toast(if (min > 0) "☾ SLEEP TIMER: $min minutes. Everything fades out when it ends." else "☾ SLEEP TIMER: Off")
         changed()
     }
     fun sleepLeftText(): String {
@@ -423,7 +424,7 @@ class Settings(private val app: App, private val ctx: Context) {
         val p = app.places.envDef()
         return Status("$icon ${env.formatHour(env.hour)}", formatTemp(currentTempC()), env.currentSeason.replaceFirstChar { it.uppercase() }, env.W.label,
             "${p.icon} ${p.name.replace(Regex(" \\(.*\\)$"), "")}", app.player.postureLabel(),
-            if (sleepEnd > 0) "⏾ ${sleepLeftText()}" else null,
+            if (sleepEnd > 0) "☾ ${sleepLeftText()}" else null,
             if (focus.mode != "off") "${if (focus.phase == "work") "🎯" else "☕"} ${focusLeftText()}" else null)
     }
     // Status bar buttons: each tap steps to the next option (with a toast)
@@ -492,7 +493,7 @@ class Settings(private val app: App, private val ctx: Context) {
         put("master", app.sound.masterVolume); put("audioOn", if (app.sound.ready) app.sound.playing else app.sound.wantAudio); put("livingTv", app.sound.livingRoomTvOn); put("mixVer", app.sound.MIX_VERSION); put("vol", JSONObject(app.sound.vol as Map<*, *>)); put("quality", qualityMode); put("vibe", vibeMode); put("res", app.resShort)
         put("jitter", app.jitterBase.toDouble()); put("affine", app.renderer.ps1Uniforms.affineStrength.toDouble()); put("dither", app.renderer.post.ditherStrength.toDouble())
         put("volumetric", env.userVolumetricSetting.toDouble()); put("sway", app.swayAmount.toDouble()); put("ao", app.aoBase.toDouble())
-        put("tempUnit", tempUnit); put("fpsChoice", fpsChoice); put("ecoIdle", ecoIdle)
+        put("tempUnit", tempUnit); put("fpsChoice", fpsChoice); put("ecoIdle", ecoIdle); put("devTools", devTools)
         put("debrisMode", debrisMode); put("debrisAmount", debrisAmount.toDouble()); put("debrisSpeed", debrisSpeed.toDouble()); put("debrisFreq", debrisFreq.toDouble()); put("windowHitRate", windowHitRate.toDouble()); put("indoorLeavesStay", indoorLeavesStay); put("phoneMode", app.phone.mode)
         put("lightningFreq", lightningFreq)
         put("lightsOut", env.lightsOut)
@@ -558,6 +559,7 @@ class Settings(private val app: App, private val ctx: Context) {
             app.swayAmount = s.optDouble("sway", 0.4).toFloat()
             fpsChoice = s.optString("fpsChoice", "auto")
             ecoIdle = s.optBoolean("ecoIdle", false)
+            devTools = s.optBoolean("devTools", false)
             debrisMode = s.optString("debrisMode", "weather").let { if (it in listOf("weather", "always", "off")) it else "weather" }
             app.weatherFx.debrisMode = debrisMode
             debrisAmount = s.optDouble("debrisAmount", 1.0).toFloat().coerceIn(0f, 2.5f)

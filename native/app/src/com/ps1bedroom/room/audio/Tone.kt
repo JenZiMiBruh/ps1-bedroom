@@ -30,7 +30,8 @@ import kotlin.random.Random
 const val BLOCK = 128
 
 class AudioCtx {
-    val lock = Any()
+    // Fair: the audio thread re-locks for every 128-sample block, and an unfair monitor let it starve the GL thread for 200 ms+
+    val lock = java.util.concurrent.locks.ReentrantLock(true)
     val sampleRate: Int = AudioTrack.getNativeOutputSampleRate(AudioManagerStream).coerceIn(22050, 96000)
     val sr = sampleRate.toDouble()
     @Volatile var frame = 0L; private set
@@ -68,7 +69,7 @@ class AudioCtx {
                 if (suspended) { try { Thread.sleep(40) } catch (e: InterruptedException) { }; continue }
                 for (b in 0 until chunkBlocks) {
                     // v0.60: one bad block must never kill the app: record it, output silence, keep going
-                    try { synchronized(lock) { renderBlock(out, b * BLOCK * 2) } }
+                    try { lock.lock(); try { renderBlock(out, b * BLOCK * 2) } finally { lock.unlock() } }
                     catch (e: Throwable) {
                         com.ps1bedroom.room.CrashLog.recordNonFatal("the audio thread", e)
                         java.util.Arrays.fill(out, b * BLOCK * 2, (b + 1) * BLOCK * 2, 0f)
@@ -100,7 +101,7 @@ class AudioCtx {
     }
 
     // Main-thread helpers
-    inline fun <T> sync(fn: () -> T): T = synchronized(lock) { fn() }
+    inline fun <T> sync(fn: () -> T): T { lock.lock(); try { return fn() } finally { lock.unlock() } }
 
     companion object {
         const val AudioManagerStream = android.media.AudioManager.STREAM_MUSIC

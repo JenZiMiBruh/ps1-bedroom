@@ -25,11 +25,15 @@ class FramePacer(context: Context, private val view: GLSurfaceView, private val 
     private var running = false
     private val power = context.getSystemService(Context.POWER_SERVICE) as PowerManager
     @Volatile private var thermal = 0
+    private val ctx = context
+    private var thermalListener: Any? = null
 
     init {
         if (Build.VERSION.SDK_INT >= 29) {
             thermal = power.currentThermalStatus
-            power.addThermalStatusListener { s -> thermal = s; app.onThermal(s) }
+            val l = PowerManager.OnThermalStatusChangedListener { s -> thermal = s; app.onThermal(s) }
+            thermalListener = l
+            power.addThermalStatusListener(l)
             app.onThermal(thermal)
         }
     }
@@ -73,6 +77,14 @@ class FramePacer(context: Context, private val view: GLSurfaceView, private val 
 
     fun start() { hintedCap = -1; lastFrameNs = 0L; if (!running) { running = true; Choreographer.getInstance().postFrameCallback(this) } }
     fun stop() { running = false; Choreographer.getInstance().removeFrameCallback(this) }
+
+    /** Unhooks the system listeners so a recreated activity doesn't leak the old one. */
+    fun release() {
+        stop()
+        try { ctx.unregisterReceiver(saverReceiver) } catch (e: Exception) { }
+        if (Build.VERSION.SDK_INT >= 29) (thermalListener as? PowerManager.OnThermalStatusChangedListener)?.let { power.removeThermalStatusListener(it) }
+        thermalListener = null
+    }
 
     override fun doFrame(frameTimeNanos: Long) {
         if (!running) return

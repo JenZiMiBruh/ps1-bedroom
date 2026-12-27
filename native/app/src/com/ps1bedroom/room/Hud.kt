@@ -78,6 +78,7 @@ class Hud(private val act: Activity, private val root: FrameLayout, private val 
 
     init {
         quickTopBar.orientation = LinearLayout.HORIZONTAL
+        debugPill.visibility = if (app.settings.peek("devTools", false)) View.VISIBLE else View.GONE
         quickTopBar.addView(debugPill, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginEnd = dpi(6f) })
         quickTopBar.addView(remotePill, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT))
         root.addView(quickTopBar, FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.TOP or Gravity.START).apply {
@@ -341,6 +342,7 @@ class Hud(private val act: Activity, private val root: FrameLayout, private val 
     }
     fun refreshMenu() = act.runOnUiThread { menu.build(); refreshDockStates() }
     fun refreshStatus() = act.runOnUiThread { menu.refreshStatus() }
+    fun refreshDevPill() = act.runOnUiThread { debugPill.visibility = if (app.settings.devTools) View.VISIBLE else View.GONE }
     /** The dock's Sound button mirrors the audio state (🔊 / 🔈). */
     fun audioChanged(on: Boolean) = act.runOnUiThread { dockBtns["audio"]?.let { b -> b.icon.text = if (on) "🔊" else "🔈"; b.view.background = if (on) GradientDrawable().apply { setColor(ACTIVE_BG); cornerRadius = dp(10f); setStroke(dpi(2f), PINK) } else null; b.label.setTextColor(if (on) ON_TEXT else MUTED) } }
     /** setTimeout on the UI thread. */

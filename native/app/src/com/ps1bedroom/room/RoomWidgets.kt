@@ -454,7 +454,7 @@ class SleepAlarmWidget : AppWidgetProvider() {
             v.setTextViewText(R.id.sa_timer_status, if (sleepLeft.isNotEmpty()) "Sleep timer active: $sleepLeft remaining" else "One tap: lights down, fan on & Jasper on the bed")
             v.setTextViewText(R.id.sa_btn_alarm, if (alarmOn) "⏰ ON" else "⏰ OFF")
             v.setTextViewText(R.id.sa_btn_alarm_time, "🕒 $alarmTime")
-            v.setTextViewText(R.id.sa_btn_15, if (sleepLeft.isNotEmpty()) "⏾ Cancel" else "⏾ 15m")
+            v.setTextViewText(R.id.sa_btn_15, if (sleepLeft.isNotEmpty()) "☾ Cancel" else "☾ 15m")
             v.setOnClickPendingIntent(R.id.sa_root, RoomWidgetReceiver.openPendingIntent(ctx, 500))
             v.setOnClickPendingIntent(R.id.sa_btn_sleep, RoomWidgetReceiver.cmdPendingIntent(ctx, "sleep_mode", 501))
             v.setOnClickPendingIntent(R.id.sa_btn_15, RoomWidgetReceiver.cmdPendingIntent(ctx, "sleep_15", 502))
